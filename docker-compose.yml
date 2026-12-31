@@ -1,0 +1,37 @@
+# Python service for Intel N5105 (Debian 13, linux/amd64)
+# - Single process runs FastAPI + static React UI + background RTSP vision thread
+# - Zero preview disk writes (on-demand in-memory MJPEG streaming)
+# - Persist the database, model and clips in ./data
+
+services:
+  cat-litter-monitor:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: cat-litter-monitor
+    restart: unless-stopped
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1"]
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      CLM_ENABLE_WORKER: "true"
+      CLM_DATA_DIR: /data
+      CLM_STATIC_DIR: /app/static
+      OMP_WAIT_POLICY: PASSIVE
+      MALLOC_ARENA_MAX: "2"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    ports:
+      - "${CLM_HOST_PORT:-18080}:8080"
+    volumes:
+      - ./data:/data
+    tmpfs:
+      - /tmp:size=64m
+    mem_limit: 512m
+    cpus: 2.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

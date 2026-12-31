@@ -1,0 +1,37 @@
+# Python & Virtualenvs
+.venv/
+.venv-train/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Frontend build
+frontend/node_modules/
+frontend/dist/
+
+# Training artifacts & model weights
+runs/
+*.pt
+*.onnx
+*.bin
+*.param
+
+# Secrets, logs & local runtime data
+.env
+docker-compose.override.yml
+local/
+.superpowers/
+backend-rust/
+*.log
+data/
+*.db
+*.db-wal
+*.db-shm
+*.mp4
+*.jpg
+*.jpeg
+*.png
+!docs/*.png
+
+# OS
+.DS_Store

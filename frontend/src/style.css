@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fcfcfb;
+  --foreground: #121212;
+  --card: #fcfcfb;
+  --card-foreground: #121212;
+  --popover: #ffffff;
+  --popover-foreground: #121212;
+  --primary: #121212;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f0;
+  --secondary-foreground: #121212;
+  --muted: #f3f3f0;
+  --muted-foreground: #73736e;
+  --accent: #e85d2a;
+  --accent-foreground: #ffffff;
+  --destructive: #d93829;
+  --destructive-foreground: #ffffff;
+  --border: rgba(18, 18, 18, 0.08);
+  --input: rgba(18, 18, 18, 0.12);
+  --ring: #121212;
+  --radius: 0.5rem;
+
+  /* Strict 3-step body scale (>= 13px) + monumental open display numeral scale */
+  --text-sm: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-heading: 1.0625rem;
+  --text-hero-num: clamp(2.4rem, 3.8vw, 3.35rem);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC',
+      'Hiragino Sans GB', 'Helvetica Neue', sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-ui-sm {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.text-ui-body {
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.text-ui-heading {
+  font-size: var(--text-heading);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.text-hero-num {
+  font-size: var(--text-hero-num);
+  line-height: 1;
+  letter-spacing: -0.042em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+  .text-hero-num {
+    font-size: 1.75rem;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on form control focus (requires computed font-size >= 16px) */
+@media (max-width: 767px), (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
